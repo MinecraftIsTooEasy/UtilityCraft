@@ -1,4 +1,4 @@
-package com.inf1nlty.utilitycraft.mixin.enchantment;
+package com.inf1nlty.utilitycraft.mixin.compat.enchantment;
 
 import com.inf1nlty.utilitycraft.compat.UCEnchantmentCompat;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.inf1nlty.utilitycraft.mixin.compat",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "enchantment.MaceVampiricContainerRepairMixin",
+    "enchantment.MaceVampiricEnchantmentMixin",
+    "enchantment.MaceVampiricEnchantmentHelperMixin",
+    "enchantment.MaceVampiricITFAnvilSystemMixin",
+    "enchantment.PaxelITFEnchantmentMixin",
+    "enchantment.PaxelExtremeEnchantmentMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

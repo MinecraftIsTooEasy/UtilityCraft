@@ -3,8 +3,12 @@ package com.inf1nlty.utilitycraft.item.armor;
 import com.inf1nlty.utilitycraft.creativetab.UCCreativeTab;
 import com.inf1nlty.utilitycraft.util.UCItemNameUtils;
 import net.minecraft.ItemBoots;
+import net.minecraft.EntityPlayer;
 import net.minecraft.ItemStack;
 import net.minecraft.Material;
+import net.minecraft.Slot;
+
+import java.util.List;
 
 public class ItemHeavyBoots extends ItemBoots implements IHeavyArmor {
 
@@ -38,6 +42,12 @@ public class ItemHeavyBoots extends ItemBoots implements IHeavyArmor {
     @Override
     public int getMaterialProtection() {
         return this.getHeavyArmorMaterialProtection(super.getMaterialProtection());
+    }
+
+    @Override
+    public void addInformation(ItemStack itemStack, EntityPlayer player, List info, boolean extendedInfo, Slot slot) {
+        super.addInformation(itemStack, player, info, extendedInfo, slot);
+        this.addHeavyArmorInformation(info);
     }
 
     @Override

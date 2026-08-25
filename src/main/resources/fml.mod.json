@@ -33,7 +33,8 @@
     "com.inf1nlty.utilitycraft.compat.ModMenuImpl"
   ],
   "mixins": [
-    "utilitycraft.mixins.json"
+    "utilitycraft.mixins.json",
+    "utilitycraft.compat.mixins.json"
   ],
   "accessWidener": "utilitycraft.accesswidener",
   "custom": {

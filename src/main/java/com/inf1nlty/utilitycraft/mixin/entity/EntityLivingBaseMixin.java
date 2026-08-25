@@ -2,6 +2,7 @@ package com.inf1nlty.utilitycraft.mixin.entity;
 
 import com.inf1nlty.utilitycraft.item.nunchaku.ItemNunchaku;
 import com.inf1nlty.utilitycraft.item.nunchaku.INunchakuSpinState;
+import com.inf1nlty.utilitycraft.item.armor.IHeavyArmor;
 import com.inf1nlty.utilitycraft.item.rapier.IRapier;
 import com.inf1nlty.utilitycraft.util.UCDamageUtils;
 
@@ -13,6 +14,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(EntityLivingBase.class)
@@ -112,6 +114,14 @@ public abstract class EntityLivingBaseMixin extends Entity implements INunchakuS
             this.hurtResistantTime = 18;
         } else if (held.getItem() instanceof ItemNunchaku && this.hurtResistantTime == this.maxHurtResistantTime) {
             this.hurtResistantTime = ItemNunchaku.AUTO_ATTACK_INTERVAL_TICKS;
+        }
+    }
+
+    @Inject(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/EntityLivingBase;moveEntityWithHeading(FF)V"))
+    private void utilitycraft$applyHeavyArmorWaterSink(CallbackInfo ci) {
+        EntityLivingBase entity = (EntityLivingBase) (Object) this;
+        if (entity.isInsideOfMaterial(Material.water) && IHeavyArmor.hasFullSet(entity)) {
+            this.motionY = Math.min(-0.04D, this.motionY);
         }
     }
 }
