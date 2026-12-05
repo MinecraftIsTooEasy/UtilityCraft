@@ -21,7 +21,9 @@
     "issues": "https://github.com/MinecraftIsTooEasy/UtilityCraft/issues"
   },
   "entrypoints": {
-    "preLaunch": [],
+    "preLaunch": [
+      "com.inf1nlty.utilitycraft.UCPreLaunch"
+    ],
     "main": [
       "com.inf1nlty.utilitycraft.UtilityCraftMod"
     ],

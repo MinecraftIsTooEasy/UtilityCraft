@@ -23,11 +23,6 @@ public class UCFMLEvents {
     }
 
     @Subscribe
-    public void onEnchantmentRegister(EnchantmentRegistryEvent event) {
-        UCEnchantments.registerEnchantments(event);
-    }
-
-    @Subscribe
     public void onEntityRegister(EntityRegisterEvent event) {
         event.register(EntityObsidianBoat.class, "utilitycraft", "EntityObsidianBoat", IdUtil.getNextEntityID());
     }
